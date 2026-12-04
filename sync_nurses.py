@@ -37,9 +37,8 @@ for m in pat.finditer(src):
         int(reviews), int(years), 'true' if av == 'true' else 'false',
         km, json.dumps(care))))
 
-if not items:
-    raise SystemExit('sync_nurses: parsed 0 nurses from %s — aborting' % DATA)
-
+# An empty list is a valid state: the site has no sample professionals, which is
+# exactly what we want. Never abort the build for it.
 items.sort(key=lambda t: t[0])          # tier first: licensed RN&RM / B.Sc nurses on top
 array = ("  /* GENERATED from src/data/nurses.js by sync_nurses.py — do not hand-edit.\n"
          "     `r` = the professional's own designation, shown verbatim.\n"
