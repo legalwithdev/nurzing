@@ -15,7 +15,7 @@ const V = (extra = {}) => ({ id: true, police: true, insured: true, vaccinated: 
 //   4 = non-medical support (attendant / ward boy)
 //   2 = other licensed professions (e.g. physiotherapy)
 //   3 = non-medical support roles (attendant, ward boy)
-export const NURSES = [[];
+export const NURSES = [];
 
 export const getNurse = (id) => NURSES.find((n) => n.id === id);
 
